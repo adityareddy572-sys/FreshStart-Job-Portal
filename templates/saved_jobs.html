@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Saved Jobs | FreshStart</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef6ff;
+            margin: 0;
+            padding: 30px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #245b91;
+        }
+
+        .saved-container {
+            max-width: 850px;
+            margin: 30px auto;
+        }
+
+        .saved-card {
+            background: white;
+            padding: 22px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+
+        .saved-card h2 {
+            color: #245b91;
+            margin-top: 0;
+        }
+
+        .remove-btn {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .remove-btn:hover {
+            background: #c0392b;
+        }
+
+        .back-btn {
+            display: inline-block;
+            background: #2878c8;
+            color: white;
+            padding: 10px 18px;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .empty-message {
+            text-align: center;
+            color: #555;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>My Saved Jobs</h1>
+
+    <div class="saved-container">
+
+        <a href="{% url 'home' %}" class="back-btn">
+            Back to Home
+        </a>
+
+        <br><br>
+
+        {% if saved_jobs %}
+
+            {% for job in saved_jobs %}
+
+                <div class="saved-card">
+
+                    <h2>{{ job.job_title }}</h2>
+
+                    <p><strong>Company:</strong> {{ job.company }}</p>
+
+                    <p><strong>Location:</strong> {{ job.location }}</p>
+
+                    <p><strong>Saved On:</strong> {{ job.saved_at|date:"d M Y" }}</p>
+
+                    <form method="POST"
+                          action="{% url 'remove_saved_job' job.id %}">
+                        {% csrf_token %}
+                        <button type="submit" class="remove-btn">
+                            Remove Saved Job
+                        </button>
+                    </form>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="empty-message">
+                <h2>No Saved Jobs Yet!</h2>
+                <p>Explore jobs and save the ones you like.</p>
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreshStart Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #eaf4ff;
+            color: #333;
+        }
+
+        header {
+            background: white;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h2 {
+            color: #1769d2;
+        }
+
+        .logout {
+            background: #1769d2;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .welcome {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+        }
+
+        .welcome h1 {
+            color: #1769d2;
+            margin-bottom: 10px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            text-align: center;
+            border-radius: 12px;
+        }
+
+        .card h3 {
+            color: #1769d2;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            margin-bottom: 20px;
+        }
+
+        .card a {
+            display: inline-block;
+            background: #1769d2;
+            color: white;
+            padding: 10px 18px;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: white;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>FreshStart</h2>
+  <a href="{% url 'logout' %}" class="logout">Logout</a>
+</header>
+
+<div class="container">
+
+    <div class="welcome">
+        <h1>Welcome, {{ request.user.username }}!</h1>
+        <p>Start exploring new career opportunities with FreshStart.</p>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Search Jobs</h3>
+            <p>Find your dream job.</p>
+            <a href="/">Explore Jobs</a>
+        </div>
+
+        <div class="card">
+            <h3>My Applications</h3>
+            <p>Track your job applications.</p>
+            <a href="{% url 'applications' %}">View Applications</a>
+        </div>
+
+        <div class="card">
+            <h3>My Profile</h3>
+            <p>Manage your personal details.</p>
+            <a href="{% url 'profile' %}">View Profile</a>
+        </div>
+
+    </div>
+
+</div>
+
+<footer>
+    <p>© 2026 FreshStart. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>

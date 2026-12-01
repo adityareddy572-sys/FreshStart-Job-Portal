@@ -1,0 +1,245 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Profile - FreshStart</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eaf4ff;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 400px; 
+            max-width: calc(100% - 40px);
+            margin: 50px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #1769aa;
+        }
+
+        .detail {
+            margin: 15px 0;
+            padding: 12px;
+            background: #f1f7ff;
+            border-radius: 6px;
+            overflow-wrap: anywhere;
+        }
+
+        .label {
+            font-weight: bold;
+            color: #333;
+        }
+
+        .form-group {
+            margin-top: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 7px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-family: Arial, sans-serif;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .save-btn {
+            width: 100%;
+            padding: 12px;
+            margin-top: 20px;
+            background: #1769aa;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .save-btn:hover {
+            background: #12558c;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            background: #1769aa;
+            color: white;
+            padding: 12px;
+            text-decoration: none;
+            border-radius: 6px;
+            margin-top: 20px;
+        }
+
+.progress-fill {
+    width: 0%;
+    height: 12px;
+    background: #16a34a;
+    border-radius: 20px;
+    transition: width 0.5s;
+}
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>My Profile</h2>
+
+<!-- PROFILE COMPLETION -->
+
+<div style="margin: 25px 0;">
+
+    <strong>Profile Completion:</strong>
+    {{ profile_completion }}%
+
+    <div style="width: 100%; height: 12px; background: #e5e7eb; border-radius: 20px; margin-top: 10px; overflow: hidden;">
+
+        <div class="progress-fill"
+             data-progress="{{ profile_completion }}">
+        </div>
+
+    </div>
+
+</div>
+
+    <div class="detail">
+        <span class="label">Email:</span>
+        {{ request.user.email }}
+    </div>
+
+    <div class="detail">
+        <span class="label">Username:</span>
+        {{ request.user.username }}
+    </div>
+
+    <h2>Edit Your Profile</h2>
+    
+
+    
+    {% if error %}
+    <p style="color: red;">{{ error }}</p>
+    {% endif %}
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <div class="form-group">
+            <label>Full Name</label>
+            <input
+                type="text"
+                name="full_name"
+                value="{{ request.user.first_name }}"
+                placeholder="Enter your full name"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label>Phone Number</label>
+<input
+    type="tel"
+    name="phone"
+    value="{{ user_profile.phone }}"
+    placeholder="Enter 10-digit mobile number"
+    pattern="[6-9][0-9]{9}"
+    maxlength="10"
+    title="Enter a valid 10-digit Indian mobile number"
+>
+        </div>
+
+        <div class="form-group">
+            <label>Education</label>
+            <input
+                type="text"
+                name="education"
+                value="{{ user_profile.education }}"
+                placeholder="Example: B.Tech in Computer Science"
+            >
+        </div>
+
+        <div class="form-group">
+            <label>Skills</label>
+            <textarea
+                name="skills"
+                placeholder="Example: Python, Django, HTML, CSS, JavaScript"
+            >{{ user_profile.skills }}</textarea>
+        </div>
+
+        <!-- RESUME UPLOAD -->
+<div class="form-group">
+    <label>Upload Your Resume (PDF)</label>
+
+    <input type="file"
+           name="resume"
+           accept=".pdf,application/pdf">
+
+  {% if user_profile.resume %}
+    <p style="margin-top: 10px;">
+        Current Resume:
+        <a href="{{ user_profile.resume.url }}" target="_blank">
+            View Resume
+        </a>
+    </p>
+
+    <form method="POST" action="{% url 'remove_resume' %}">
+        {% csrf_token %}
+    <button type="submit"
+        formaction="{% url 'remove_resume' %}"
+        formmethod="POST"
+        formnovalidate
+        style="background: #dc2626; color: white; padding: 10px 15px; border: none; border-radius: 6px; cursor: pointer; margin-top: 10px;">
+    Remove Resume
+</button>
+    </form>
+{% endif %}
+</div>
+
+        <button type="submit" class="save-btn">
+            Save Profile
+        </button>
+
+    </form>
+
+    <a href="{% url 'dashboard' %}" class="back">
+        Back to Dashboard
+    </a>
+
+</div>
+
+
+ <script>
+document.addEventListener("DOMContentLoaded", function() {
+
+    const bar = document.querySelector(".progress-fill");
+
+    if (bar) {
+        bar.style.width = bar.dataset.progress + "%";
+    }
+
+});
+</script>
+</body>
+</html>

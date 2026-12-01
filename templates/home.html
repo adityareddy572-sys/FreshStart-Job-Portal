@@ -1,0 +1,1841 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreshStart | Job Portal for Freshers</title>
+
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+
+<body>
+
+    {% if messages %}
+    {% for message in messages %}
+        <div class="alert-message">
+            {{ message }}
+        </div>
+    {% endfor %}
+{% endif %}
+
+  
+<nav class="navbar">
+    <h2 class="logo">FreshStart</h2>
+
+    <ul class="nav-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="#jobs">Find Jobs</a></li>
+        <li><a href="#about">About</a></li>
+         <li><a href="#contact">Contact</a></li>
+        <li><a href="{% url 'saved_jobs' %}">My Saved Jobs</a></li>
+        <li><a href="{% url 'login' %}">Login</a></li>
+        <li><a href="{% url 'register' %}">Register</a></li>
+    </ul>
+</nav>
+  
+    
+<section class="hero">
+    <h1>Find Your First Job with FreshStart</h1>
+
+    <p>
+        Discover exciting career opportunities.
+        Start your professional journey with us.
+    </p>
+
+   
+<div class="search-box">
+
+    <input type="text" id="jobSearch"
+           placeholder="Enter job title or skill">
+
+    <select id="locationFilter">
+        <option value="">All Locations</option>
+        <option value="Hyderabad">Hyderabad</option>
+        <option value="Bengaluru">Bengaluru</option>
+        <option value="Pune">Pune</option>
+        <option value="Bhubaneswar">Bhubaneswar</option>
+        <option value="Mumbai">Mumbai</option>
+        <option value="Chennai">Chennai</option>
+        <option value="Noida">Noida</option>
+    </select>
+
+    <button onclick="searchJobs()">Search Jobs</button>
+
+</div>
+
+</section>
+
+
+
+<!-- JOB CATEGORIES SECTION -->
+<section class="categories">
+
+    
+<h1>Welcome to FreshStart</h1>
+<p>Your first step toward your dream career.</p>
+
+    <h2>Explore 120+ Job Categories</h2>
+    <p>Discover opportunities and build your dream career.</p>
+
+    <div class="category-container">
+
+        <!-- IT JOBS: SOFTWARE DEVELOPMENT -->
+
+        <div class="category-card"><h3>Python Developer</h3><p>Build applications using Python.</p></div>
+        <div class="category-card"><h3>Java Developer</h3><p>Develop Java applications.</p></div>
+        <div class="category-card"><h3>JavaScript Developer</h3><p>Create interactive applications.</p></div>
+        <div class="category-card"><h3>C Developer</h3><p>Develop software using C.</p></div>
+        <div class="category-card"><h3>C++ Developer</h3><p>Build high-performance software.</p></div>
+        <div class="category-card"><h3>C# Developer</h3><p>Develop .NET applications.</p></div>
+        <div class="category-card"><h3>PHP Developer</h3><p>Build dynamic websites.</p></div>
+        <div class="category-card"><h3>Ruby Developer</h3><p>Develop Ruby applications.</p></div>
+        <div class="category-card"><h3>Go Developer</h3><p>Build scalable applications.</p></div>
+        <div class="category-card"><h3>Software Developer</h3><p>Design and develop software.</p></div>
+        <div class="category-card"><h3>Application Developer</h3><p>Create business applications.</p></div>
+        <div class="category-card"><h3>Software Engineer</h3><p>Develop software solutions.</p></div>
+
+        <!-- WEB DEVELOPMENT -->
+
+        <div class="category-card"><h3>Frontend Developer</h3><p>Create responsive websites.</p></div>
+        <div class="category-card"><h3>Backend Developer</h3><p>Build server-side applications.</p></div>
+        <div class="category-card"><h3>Full Stack Developer</h3><p>Work on frontend and backend.</p></div>
+        <div class="category-card"><h3>React Developer</h3><p>Build interfaces using React.</p></div>
+        <div class="category-card"><h3>Angular Developer</h3><p>Develop Angular applications.</p></div>
+        <div class="category-card"><h3>Vue.js Developer</h3><p>Create Vue applications.</p></div>
+        <div class="category-card"><h3>Node.js Developer</h3><p>Build backend applications.</p></div>
+        <div class="category-card"><h3>Django Developer</h3><p>Develop Python web applications.</p></div>
+        <div class="category-card"><h3>Flask Developer</h3><p>Build lightweight web applications.</p></div>
+        <div class="category-card"><h3>WordPress Developer</h3><p>Create WordPress websites.</p></div>
+        <div class="category-card"><h3>Spring Boot Developer</h3><p>Develop Java backend systems.</p></div>
+        <div class="category-card"><h3>.NET Developer</h3><p>Build Microsoft applications.</p></div>
+
+        <!-- SOFTWARE TESTING -->
+
+        <div class="category-card"><h3>Manual Tester</h3><p>Test applications manually.</p></div>
+        <div class="category-card"><h3>Automation Tester</h3><p>Automate software testing.</p></div>
+        <div class="category-card"><h3>QA Engineer</h3><p>Maintain software quality.</p></div>
+        <div class="category-card"><h3>Software Test Engineer</h3><p>Identify software defects.</p></div>
+        <div class="category-card"><h3>Performance Tester</h3><p>Test application performance.</p></div>
+        <div class="category-card"><h3>API Tester</h3><p>Test APIs and integrations.</p></div>
+        <div class="category-card"><h3>Selenium Tester</h3><p>Automate browser testing.</p></div>
+        <div class="category-card"><h3>Mobile App Tester</h3><p>Test mobile applications.</p></div>
+        <div class="category-card"><h3>ETL Tester</h3><p>Validate data pipelines.</p></div>
+        <div class="category-card"><h3>Security Tester</h3><p>Identify software vulnerabilities.</p></div>
+
+        <!-- DATA AND AI -->
+
+        <div class="category-card"><h3>Data Analyst</h3><p>Analyze business data.</p></div>
+        <div class="category-card"><h3>Data Scientist</h3><p>Build data-driven solutions.</p></div>
+        <div class="category-card"><h3>Data Engineer</h3><p>Build data pipelines.</p></div>
+        <div class="category-card"><h3>Business Analyst</h3><p>Analyze business requirements.</p></div>
+        <div class="category-card"><h3>Machine Learning Engineer</h3><p>Develop ML models.</p></div>
+        <div class="category-card"><h3>AI Engineer</h3><p>Build artificial intelligence solutions.</p></div>
+        <div class="category-card"><h3>Deep Learning Engineer</h3><p>Develop deep learning systems.</p></div>
+        <div class="category-card"><h3>Generative AI Engineer</h3><p>Build generative AI solutions.</p></div>
+        <div class="category-card"><h3>Prompt Engineer</h3><p>Design and evaluate AI prompts.</p></div>
+        <div class="category-card"><h3>Power BI Developer</h3><p>Create business dashboards.</p></div>
+        <div class="category-card"><h3>Tableau Developer</h3><p>Create data visualizations.</p></div>
+        <div class="category-card"><h3>Big Data Engineer</h3><p>Process large datasets.</p></div>
+
+        <!-- DATABASE -->
+
+        <div class="category-card"><h3>SQL Developer</h3><p>Write and optimize SQL queries.</p></div>
+        <div class="category-card"><h3>Database Administrator</h3><p>Manage databases.</p></div>
+        <div class="category-card"><h3>MySQL Developer</h3><p>Work with MySQL databases.</p></div>
+        <div class="category-card"><h3>Oracle Developer</h3><p>Develop Oracle solutions.</p></div>
+        <div class="category-card"><h3>MongoDB Developer</h3><p>Manage NoSQL databases.</p></div>
+        <div class="category-card"><h3>PostgreSQL Developer</h3><p>Work with PostgreSQL.</p></div>
+
+        <!-- CLOUD AND DEVOPS -->
+
+        <div class="category-card"><h3>AWS Cloud Engineer</h3><p>Work with AWS services.</p></div>
+        <div class="category-card"><h3>Azure Cloud Engineer</h3><p>Build Azure solutions.</p></div>
+        <div class="category-card"><h3>Google Cloud Engineer</h3><p>Work with Google Cloud.</p></div>
+        <div class="category-card"><h3>DevOps Engineer</h3><p>Manage development and deployment.</p></div>
+        <div class="category-card"><h3>Site Reliability Engineer</h3><p>Maintain reliable systems.</p></div>
+        <div class="category-card"><h3>Kubernetes Engineer</h3><p>Manage containerized applications.</p></div>
+        <div class="category-card"><h3>Docker Engineer</h3><p>Manage software containers.</p></div>
+        <div class="category-card"><h3>Linux Administrator</h3><p>Manage Linux systems.</p></div>
+        <div class="category-card"><h3>Cloud Architect</h3><p>Design cloud infrastructure.</p></div>
+
+        <!-- CYBERSECURITY AND NETWORKING -->
+
+        <div class="category-card"><h3>Cybersecurity Analyst</h3><p>Protect systems and networks.</p></div>
+        <div class="category-card"><h3>Ethical Hacker</h3><p>Identify security weaknesses.</p></div>
+        <div class="category-card"><h3>Security Engineer</h3><p>Build secure IT systems.</p></div>
+        <div class="category-card"><h3>Network Engineer</h3><p>Manage computer networks.</p></div>
+        <div class="category-card"><h3>SOC Analyst</h3><p>Monitor security threats.</p></div>
+        <div class="category-card"><h3>Penetration Tester</h3><p>Evaluate system security.</p></div>
+        <div class="category-card"><h3>Network Administrator</h3><p>Maintain network infrastructure.</p></div>
+
+        <!-- DESIGN AND MOBILE DEVELOPMENT -->
+
+        <div class="category-card"><h3>UI Designer</h3><p>Design user interfaces.</p></div>
+        <div class="category-card"><h3>UX Designer</h3><p>Improve user experiences.</p></div>
+        <div class="category-card"><h3>UI/UX Designer</h3><p>Design user-friendly products.</p></div>
+        <div class="category-card"><h3>Android Developer</h3><p>Develop Android applications.</p></div>
+        <div class="category-card"><h3>iOS Developer</h3><p>Create iOS applications.</p></div>
+        <div class="category-card"><h3>Flutter Developer</h3><p>Build cross-platform apps.</p></div>
+        <div class="category-card"><h3>React Native Developer</h3><p>Develop mobile applications.</p></div>
+        <div class="category-card"><h3>Game Developer</h3><p>Create computer and mobile games.</p></div>
+        <div class="category-card"><h3>Blockchain Developer</h3><p>Build blockchain applications.</p></div>
+        <div class="category-card"><h3>IoT Developer</h3><p>Develop connected device solutions.</p></div>
+
+        <!-- NON-IT: HR AND ADMINISTRATION -->
+
+        <div class="category-card"><h3>HR Executive</h3><p>Manage recruitment and employees.</p></div>
+        <div class="category-card"><h3>HR Recruiter</h3><p>Find and recruit candidates.</p></div>
+        <div class="category-card"><h3>Talent Acquisition Executive</h3><p>Manage talent hiring.</p></div>
+        <div class="category-card"><h3>HR Manager</h3><p>Manage human resources.</p></div>
+        <div class="category-card"><h3>Payroll Executive</h3><p>Manage employee salaries.</p></div>
+        <div class="category-card"><h3>Administrative Executive</h3><p>Handle office administration.</p></div>
+        <div class="category-card"><h3>Office Assistant</h3><p>Support daily office activities.</p></div>
+        <div class="category-card"><h3>Training Coordinator</h3><p>Organize employee training.</p></div>
+
+        <!-- NON-IT: FINANCE AND BANKING -->
+
+        <div class="category-card"><h3>Accountant</h3><p>Maintain financial records.</p></div>
+        <div class="category-card"><h3>Accounts Executive</h3><p>Manage accounting operations.</p></div>
+        <div class="category-card"><h3>Financial Analyst</h3><p>Analyze financial information.</p></div>
+        <div class="category-card"><h3>Tax Consultant</h3><p>Support tax-related work.</p></div>
+        <div class="category-card"><h3>Auditor</h3><p>Review financial records.</p></div>
+        <div class="category-card"><h3>Banking Associate</h3><p>Support banking operations.</p></div>
+        <div class="category-card"><h3>Loan Officer</h3><p>Assist with loan applications.</p></div>
+        <div class="category-card"><h3>Insurance Executive</h3><p>Support insurance services.</p></div>
+        <div class="category-card"><h3>Finance Executive</h3><p>Manage financial activities.</p></div>
+
+        <!-- NON-IT: MARKETING -->
+
+        <div class="category-card"><h3>Digital Marketing Executive</h3><p>Promote brands online.</p></div>
+        <div class="category-card"><h3>SEO Executive</h3><p>Improve search rankings.</p></div>
+        <div class="category-card"><h3>Social Media Manager</h3><p>Manage social media accounts.</p></div>
+        <div class="category-card"><h3>Content Writer</h3><p>Create written content.</p></div>
+        <div class="category-card"><h3>Copywriter</h3><p>Write promotional content.</p></div>
+        <div class="category-card"><h3>Email Marketing Executive</h3><p>Manage email campaigns.</p></div>
+        <div class="category-card"><h3>Marketing Executive</h3><p>Promote products and services.</p></div>
+        <div class="category-card"><h3>Brand Executive</h3><p>Support brand development.</p></div>
+        <div class="category-card"><h3>Market Research Analyst</h3><p>Study customer and market trends.</p></div>
+
+        <!-- NON-IT: SALES AND CUSTOMER SERVICE -->
+
+        <div class="category-card"><h3>Sales Executive</h3><p>Promote and sell products.</p></div>
+        <div class="category-card"><h3>Business Development Executive</h3><p>Find new business opportunities.</p></div>
+        <div class="category-card"><h3>Inside Sales Executive</h3><p>Handle remote sales activities.</p></div>
+        <div class="category-card"><h3>Relationship Manager</h3><p>Manage customer relationships.</p></div>
+        <div class="category-card"><h3>Customer Support Executive</h3><p>Assist customers with queries.</p></div>
+        <div class="category-card"><h3>Customer Service Associate</h3><p>Provide customer assistance.</p></div>
+        <div class="category-card"><h3>Telecaller</h3><p>Handle customer calls.</p></div>
+        <div class="category-card"><h3>Operations Executive</h3><p>Manage daily operations.</p></div>
+
+        <!-- NON-IT: CREATIVE JOBS -->
+
+        <div class="category-card"><h3>Graphic Designer</h3><p>Create visual designs.</p></div>
+        <div class="category-card"><h3>Video Editor</h3><p>Edit videos and media.</p></div>
+        <div class="category-card"><h3>Photographer</h3><p>Capture professional photographs.</p></div>
+        <div class="category-card"><h3>Animator</h3><p>Create animations.</p></div>
+        <div class="category-card"><h3>Interior Designer</h3><p>Design interior spaces.</p></div>
+        <div class="category-card"><h3>Fashion Designer</h3><p>Design clothing and accessories.</p></div>
+
+        <!-- NON-IT: ENGINEERING -->
+
+        <div class="category-card"><h3>Mechanical Engineer</h3><p>Design mechanical systems.</p></div>
+        <div class="category-card"><h3>Civil Engineer</h3><p>Work on construction projects.</p></div>
+        <div class="category-card"><h3>Electrical Engineer</h3><p>Design electrical systems.</p></div>
+        <div class="category-card"><h3>Electronics Engineer</h3><p>Develop electronic systems.</p></div>
+        <div class="category-card"><h3>Quality Engineer</h3><p>Maintain product quality.</p></div>
+        <div class="category-card"><h3>Production Engineer</h3><p>Manage production processes.</p></div>
+        <div class="category-card"><h3>Design Engineer</h3><p>Develop technical designs.</p></div>
+
+        <!-- NON-IT: LOGISTICS AND SUPPLY CHAIN -->
+
+        <div class="category-card"><h3>Supply Chain Executive</h3><p>Manage supply chain activities.</p></div>
+        <div class="category-card"><h3>Logistics Executive</h3><p>Coordinate transportation and delivery.</p></div>
+        <div class="category-card"><h3>Warehouse Executive</h3><p>Manage warehouse operations.</p></div>
+        <div class="category-card"><h3>Procurement Executive</h3><p>Manage purchasing activities.</p></div>
+        <div class="category-card"><h3>Inventory Executive</h3><p>Track stock and inventory.</p></div>
+
+        <!-- NON-IT: EDUCATION -->
+
+        <div class="category-card"><h3>Teacher</h3><p>Teach and guide students.</p></div>
+        <div class="category-card"><h3>Online Tutor</h3><p>Teach students online.</p></div>
+        <div class="category-card"><h3>Academic Counsellor</h3><p>Guide students in education.</p></div>
+        <div class="category-card"><h3>Education Consultant</h3><p>Provide educational guidance.</p></div>
+        <div class="category-card"><h3>Research Assistant</h3><p>Support research projects.</p></div>
+
+        <!-- NON-IT: HEALTHCARE -->
+
+        <div class="category-card"><h3>Medical Representative</h3><p>Promote healthcare products.</p></div>
+        <div class="category-card"><h3>Hospital Administrator</h3><p>Manage hospital operations.</p></div>
+        <div class="category-card"><h3>Pharmacist</h3><p>Dispense medicines and advise patients.</p></div>
+        <div class="category-card"><h3>Lab Technician</h3><p>Perform laboratory tests.</p></div>
+        <div class="category-card"><h3>Healthcare Assistant</h3><p>Support healthcare services.</p></div>
+
+        <!-- NON-IT: HOSPITALITY AND TRAVEL -->
+
+        <div class="category-card"><h3>Hotel Management Executive</h3><p>Manage hospitality services.</p></div>
+        <div class="category-card"><h3>Front Office Executive</h3><p>Handle reception activities.</p></div>
+        <div class="category-card"><h3>Travel Consultant</h3><p>Plan travel arrangements.</p></div>
+        <div class="category-card"><h3>Event Coordinator</h3><p>Organize events.</p></div>
+        <div class="category-card"><h3>Restaurant Manager</h3><p>Manage restaurant operations.</p></div>
+
+    </div>
+</section>
+
+
+<!-- Recent Jobs Section -->
+<section class="recent-jobs" id="jobs" >
+
+    <h2>Latest IT & Non-IT Job Opportunities</h2>
+    <p>Explore the latest opportunities for your career.</p>
+
+<div class="jobs-container">
+
+    <!-- Hyderabad -->
+
+<div class="job-card" 
+     data-description="Develop and Maintain python applications and django web projects."
+     data-skills="Python, Django. SQL. HTML, CSS, JavaScript">
+
+    <span class="job-type">Fresher</span>
+    <h3>Python Developer</h3>
+    <p>ABC Technologies</p>
+    <p>Location: Hyderabad</p>
+    <p>Experience: 0-1 Years</p>
+
+    <button type="button" class="view-details-btn">
+        View Details
+    </button>
+
+    <!-- APPLY JOB BUTTON -->
+    <form method="POST" action="{% url 'apply_job' %}">
+        {% csrf_token %}
+        <input type="hidden" name="job_title" value="Python Developer">
+        <input type="hidden" name="company" value="ABC Technologies">
+        <input type="hidden" name="location" value="Hyderabad">
+        <button type="submit">Apply Now</button>
+    </form>
+
+      <!-- SAVE JOB BUTTON -->
+    <form method="POST" action="{% url 'save_job' %}">
+        {% csrf_token %}
+        <input type="hidden" name="job_title" value="Python Developer">
+        <input type="hidden" name="company" value="ABC Technologies">
+        <input type="hidden" name="location" value="Hyderabad">
+        <button type="submit">Save Job</button>
+    </form>
+
+</div>
+
+
+    <!-- Bengaluru -->
+    <div class="job-card"
+     data-description="Build responsive user interfaces and create interactive website experiences."
+     data-skills="HTML, CSS, JavaScript, React, Bootstrap, Responsive Design">
+        <span class="job-type">Fresher</span>
+        <h3>Frontend Developer</h3>
+        <p>Tech Solutions</p>
+        <p>Location: Bengaluru</p>
+        <p>Experience: 0-1 Years</p>
+    <button  type="button" class="view-details-btn">View Details</button>
+        
+
+
+<form method="POST" action="{% url 'apply_job' %}">
+    {% csrf_token %}
+    <input type="hidden" name="job_title" value="Frontend Developer">
+    <input type="hidden" name="company" value="Tech Solutions">
+    <input type="hidden" name="location" value="Bengaluru">
+    <button type="submit">Apply Now</button>
+</form>
+   <!-- SAVE JOB BUTTON -->
+    <form method="POST" action="{% url 'save_job' %}">
+        {% csrf_token %}
+        <input type="hidden" name="job_title" value="Frontend Developer">
+        <input type="hidden" name="company" value="Tech Solutions">
+        <input type="hidden" name="location" value="Bengaluru">
+        <button type="submit">Save Job</button>
+    </form>
+   
+
+    </div>
+
+    <!-- Hyderabad -->
+    <div class="job-card"
+     data-description="Test web applications, identify software bugs, prepare test cases and ensure application quality."
+     data-skills="Manual Testing, SQL, SDLC, STLC, Bug Tracking">
+        <span class="job-type">Fresher</span>
+        <h3>Software Tester</h3>
+        <p>Digital Systems</p>
+        <p>Location: Hyderabad</p>
+        <p>Experience: 0-1 Years</p>
+    <button  type="button" class="view-details-btn">View Details</button>
+        
+
+
+<form method="POST" action="{% url 'apply_job' %}">
+    {% csrf_token %}
+    <input type="hidden" name="job_title" value="Software Tester">
+    <input type="hidden" name="company" value="Digital Systems">
+    <input type="hidden" name="location" value="Hyderabad">
+    <button type="submit">Apply Now</button>
+</form>
+
+<!-- SAVE JOB BUTTON -->
+<form method="POST" action="{% url 'save_job' %}">
+    {% csrf_token %}
+    <input type="hidden" name="job_title" value="Software Tester">
+    <input type="hidden" name="company" value="Digital Systems">
+    <input type="hidden" name="location" value="Hyderabad">
+    <button type="submit">Save Job</button>
+</form>
+
+ </div>
+
+    <!-- Pune -->
+    <div class="job-card"
+     data-description="Develop Java-based applications, write clean code and maintain backend services."
+     data-skills="Core Java, OOP, JDBC, SQL, Spring Boot">
+        <span class="job-type">Fresher</span>
+        <h3>Java Developer</h3>
+        <p>Global IT Services</p>
+        <p>Location: Pune</p>
+        <p>Experience: 0-1 Years</p>
+    <button  type="button" class="view-details-btn">View Details</button>
+        
+
+
+<form method="POST" action="{% url 'apply_job' %}">
+    {% csrf_token %}
+    <input type="hidden" name="job_title" value="Java Developer">
+    <input type="hidden" name="company" value="Global IT Services">
+    <input type="hidden" name="location" value="Pune">
+    <button type="submit">Apply Now</button>
+</form>
+<!-- SAVE JOB BUTTON -->
+<form method="POST" action="{% url 'save_job' %}">
+    {% csrf_token %}
+    <input type="hidden" name="job_title" value="Java Developer">
+    <input type="hidden" name="company" value="Global IT Services">
+    <input type="hidden" name="location" value="Pune">
+    <button type="submit">Save Job</button>
+</form>
+    </div>
+
+    <!-- Bhubaneswar -->
+    <div class="job-card"
+     data-description="Develop and maintain Python applications, build Django web projects, write clean code and troubleshoot software issues."
+     data-skills="Python, Django, SQL, HTML, CSS, JavaScript, REST API">
+        <span class="job-type">Fresher</span>
+        <h3>Python Developer</h3>
+        <p>Odisha Technologies</p>
+        <p>Location: Bhubaneswar</p>
+        <p>Experience: 0-1 Years</p>
+    <button  type="button" class="view-details-btn">View Details</button>
+        
+
+
+<form method="POST" action="{% url 'apply_job' %}">
+    {% csrf_token %}
+  <input type="hidden" name="job_title" value="Customer Relationship Executive">
+  <input type="hidden" name="company" value="ConnectPlus Services">
+  <input type="hidden" name="location" value="Chennai">
+    <button type="submit">Apply Now</button>
+</form>
+<!-- SAVE JOB BUTTON -->
+<form method="POST" action="{% url 'save_job' %}">
+    {% csrf_token %}
+    <input type="hidden" name="job_title" value="Python Developer">
+    <input type="hidden" name="company" value="Odisha Technologies">
+    <input type="hidden" name="location" value="Bhubaneswar">
+    <button type="submit">Save Job</button>
+</form>
+
+    </div>
+
+    <!-- Mumbai -->
+       <div class="job-card"
+     data-description="Build responsive user interfaces and create interactive website experiences."
+     data-skills="HTML, CSS, JavaScript, React, Bootstrap, Responsive Design">
+        <span class="job-type">Fresher</span>
+        <h3>Frontend Developer</h3>
+        <p>Mumbai IT Solutions</p>
+        <p>Location: Mumbai</p>
+        <p>Experience: 0-1 Years</p>
+    <button  type="button" class="view-details-btn">View Details</button>
+        
+
+
+<form method="POST" action="{% url 'apply_job' %}">
+    {% csrf_token %}
+    <input type="hidden" name="job_title" value="Frontend Developer">
+    <input type="hidden" name="company" value="Mumbai IT Solutions">
+    <input type="hidden" name="location" value="Mumbai">
+    <button type="submit">Apply Now</button>
+</form>
+<!-- SAVE JOB BUTTON -->
+<form method="POST" action="{% url 'save_job' %}">
+    {% csrf_token %}
+    <input type="hidden" name="job_title" value="frontend Developer">
+    <input type="hidden" name="company" value="Mumbai IT solutions">
+    <input type="hidden" name="location" value="Mumbai">
+    <button type="submit">Save Job</button>
+</form>
+
+    </div>
+
+    <!-- Chennai -->
+    <div class="job-card"
+     data-description="Develop Java-based applications, write clean and efficient code, fix bugs and maintain backend services."
+     data-skills="Core Java, OOP, JDBC, SQL, Spring Boot, Exception Handling">
+        <span class="job-type">Fresher</span>
+        <h3>Java Developer</h3>
+        <p>Chennai Technologies</p>
+        <p>Location: Chennai</p>
+        <p>Experience: 0-1 Years</p>
+    <button  type="button" class="view-details-btn">View Details</button>
+        
+
+
+<form method="POST" action="{% url 'apply_job' %}">
+    {% csrf_token %}
+    <input type="hidden" name="job_title" value="Java Developer">
+    <input type="hidden" name="company" value="Chennai Technologies">
+    <input type="hidden" name="location" value="Chennai">
+    <button type="submit">Apply Now</button>
+</form>
+<!-- SAVE JOB BUTTON -->
+<form method="POST" action="{% url 'save_job' %}">
+    {% csrf_token %}
+    <input type="hidden" name="job_title" value="Java Developer">
+    <input type="hidden" name="company" value="Chennai Technologies">
+    <input type="hidden" name="location" value="Chennai">
+    <button type="submit">Save Job</button>
+</form>
+
+    </div>
+
+    <!-- Noida -->
+    <div class="job-card"
+     data-description="Test web applications, identify software bugs, prepare test cases and ensure application quality."
+     data-skills="Manual Testing, SDLC, STLC, Test Cases, Bug Tracking, SQL">
+        <span class="job-type">Fresher</span>
+        <h3>Software Tester</h3>
+        <p>Noida IT Solutions</p>
+        <p>Location: Noida</p>
+        <p>Experience: 0-1 Years</p>
+    <button  type="button" class="view-details-btn">View Details</button>
+        
+
+
+<form method="POST" action="{% url 'apply_job' %}">
+    {% csrf_token %}
+    <input type="hidden" name="job_title" value="Software Tester">
+    <input type="hidden" name="company" value="Noida IT Solutions">
+    <input type="hidden" name="location" value="Noida">
+    <button type="submit">Apply Now</button>
+</form>
+<!-- SAVE JOB BUTTON -->
+<form method="POST" action="{% url 'save_job' %}">
+    {% csrf_token %}
+    <input type="hidden" name="job_title" value="Software Tester">
+    <input type="hidden" name="company" value="Noida IT Solutions">
+    <input type="hidden" name="location" value="Noida">
+    <button type="submit">Save Job</button>
+</form>
+
+    </div>
+
+<!-- IT JOB 9 -->
+<div class="job-card"
+     data-description="Develop and maintain Python applications, build Django web projects, write clean code and troubleshoot software issues."
+     data-skills="Python, Django, SQL, HTML, CSS, JavaScript, REST API">
+    <span class="job-type">Fresher</span>
+    <h3>Python Developer</h3>
+    <p>CodeWave Technologies</p>
+    <p>Location: Hyderabad</p>
+    <p>Experience: 0-1 Years</p>
+    <button  type="button" class="view-details-btn">View Details</button>
+    
+    <form method="POST" action="{% url 'apply_job' %}">
+        {% csrf_token %}
+        <input type="hidden" name="job_title" value="Python Developer">
+        <input type="hidden" name="company" value="CodeWave Technologies">
+        <input type="hidden" name="location" value="Hyderabad">
+        <button type="submit">Apply Now</button>
+    </form>
+    <!-- SAVE JOB BUTTON -->
+<form method="POST" action="{% url 'save_job' %}">
+    {% csrf_token %}
+    <input type="hidden" name="job_title" value="Python Developer">
+    <input type="hidden" name="company" value="CodeWave Technologies">
+    <input type="hidden" name="location" value="Hyderabad">
+    <button type="submit">Save Job</button>
+</form>
+</div>
+
+<!-- IT JOB 10 -->
+<div class="job-card"
+     data-description="Develop Java-based applications, write clean and efficient code, fix bugs and maintain backend services."
+     data-skills="Core Java, OOP, JDBC, SQL, Spring Boot, Exception Handling">
+    <span class="job-type">Fresher</span>
+    <h3>Java Developer</h3>
+    <p>NextGen Software</p>
+    <p>Location: Bengaluru</p>
+    <p>Experience: 0-1 Years</p>
+    <button  type="button" class="view-details-btn">View Details</button>
+    
+    <form method="POST" action="{% url 'apply_job' %}">
+        {% csrf_token %}
+        <input type="hidden" name="job_title" value="Java Developer">
+        <input type="hidden" name="company" value="NextGen Software">
+        <input type="hidden" name="location" value="Bengaluru">
+        <button type="submit">Apply Now</button>
+    </form>
+    <!-- SAVE JOB BUTTON -->
+<form method="POST" action="{% url 'save_job' %}">
+    {% csrf_token %}
+    <input type="hidden" name="job_title" value="Java Developer">
+    <input type="hidden" name="company" value="NextGen Software">
+    <input type="hidden" name="location" value="Bengaluru">
+    <button type="submit">Save Job</button>
+</form>
+</div>
+
+<!-- IT JOB 11 -->
+<div class="job-card"
+     data-description="Develop and maintain websites, create responsive web pages and improve website functionality."
+     data-skills="HTML, CSS, JavaScript, PHP, Responsive Design, SQL">
+    <span class="job-type">Fresher</span>
+    <h3>Web Developer</h3>
+    <p>BrightWeb Solutions</p>
+    <p>Location: Pune</p>
+    <p>Experience: 0-1 Years</p>
+    <button  type="button" class="view-details-btn">View Details</button>
+    
+    <form method="POST" action="{% url 'apply_job' %}">
+        {% csrf_token %}
+        <input type="hidden" name="job_title" value="Web Developer">
+        <input type="hidden" name="company" value="BrightWeb Solutions">
+        <input type="hidden" name="location" value="Pune">
+        <button type="submit">Apply Now</button>
+    </form>
+    <!-- SAVE JOB BUTTON -->
+<form method="POST" action="{% url 'save_job' %}">
+    {% csrf_token %}
+    <input type="hidden" name="job_title" value="Web Developer">
+    <input type="hidden" name="company" value="BrightWeb Solutions">
+    <input type="hidden" name="location" value="Pune">
+    <button type="submit">Save Job</button>
+</form>
+</div>
+
+<!-- IT JOB 12 -->
+<div class="job-card"
+     data-description="Build responsive user interfaces and create interactive website experiences."
+     data-skills="HTML, CSS, JavaScript, React, Bootstrap, Responsive Design">
+    <span class="job-type">Fresher</span>
+    <h3>Frontend Developer</h3>
+    <p>PixelTech Solutions</p>
+    <p>Location: Chennai</p>
+    <p>Experience: 0-1 Years</p>
+    <button  type="button" class="view-details-btn">View Details</button>
+    
+    <form method="POST" action="{% url 'apply_job' %}">
+        {% csrf_token %}
+        <input type="hidden" name="job_title" value="Frontend Developer">
+        <input type="hidden" name="company" value="PixelTech Solutions">
+        <input type="hidden" name="location" value="Chennai">
+        <button type="submit">Apply Now</button>
+    </form>
+    <!-- SAVE JOB BUTTON -->
+<form method="POST" action="{% url 'save_job' %}">
+    {% csrf_token %}
+    <input type="hidden" name="job_title" value="Frontend Developer">
+    <input type="hidden" name="company" value="PixelTech Solutions">
+    <input type="hidden" name="location" value="Chennai">
+    <button type="submit">Save Job</button>
+</form>
+</div>
+
+<!-- IT JOB 13 -->
+<div class="job-card"
+     data-description="Test web applications, identify software bugs, prepare test cases and ensure application quality."
+     data-skills="Manual Testing, SDLC, STLC, Test Cases, Bug Tracking, SQL">
+    <span class="job-type">Fresher</span>
+    <h3>Software Tester</h3>
+    <p>QualityFirst Technologies</p>
+    <p>Location: Noida</p>
+    <p>Experience: 0-1 Years</p>
+    <button  type="button" class="view-details-btn">View Details</button>
+    
+    <form method="POST" action="{% url 'apply_job' %}">
+        {% csrf_token %}
+        <input type="hidden" name="job_title" value="Software Tester">
+        <input type="hidden" name="company" value="QualityFirst Technologies">
+        <input type="hidden" name="location" value="Noida">
+        <button type="submit">Apply Now</button>
+    </form>
+    <!-- SAVE JOB BUTTON -->
+<form method="POST" action="{% url 'save_job' %}">
+    {% csrf_token %}
+    <input type="hidden" name="job_title" value="Software Tester">
+    <input type="hidden" name="company" value="QualityFirst Technologies">
+    <input type="hidden" name="location" value="Noida">
+    <button type="submit">Save Job</button>
+</form>
+</div>
+
+<!-- IT JOB 14 -->
+<div class="job-card"
+     data-description="Analyze business data, prepare reports and identify trends to support decision-making."
+     data-skills="Python, SQL, Excel, Power BI, Data Visualization">
+    <span class="job-type">Fresher</span>
+    <h3>Data Analyst</h3>
+    <p>DataBridge Technologies</p>
+    <p>Location: Hyderabad</p>
+    <p>Experience: 0-1 Years</p>
+    <button  type="button" class="view-details-btn">View Details</button>
+    
+    <form method="POST" action="{% url 'apply_job' %}">
+        {% csrf_token %}
+        <input type="hidden" name="job_title" value="Data Analyst">
+        <input type="hidden" name="company" value="DataBridge Technologies">
+        <input type="hidden" name="location" value="Hyderabad">
+        <button type="submit">Apply Now</button>
+    </form>
+    <!-- SAVE JOB BUTTON -->
+<form method="POST" action="{% url 'save_job' %}">
+    {% csrf_token %}
+    <input type="hidden" name="job_title" value="Data Analyst">
+    <input type="hidden" name="company" value="DataBridge Technologies">
+    <input type="hidden" name="location" value="Hyderabad">
+    <button type="submit">Save Job</button>
+</form>
+</div>
+
+<!-- IT JOB 15 -->
+<div class="job-card"
+     data-description="Design user-friendly website and mobile interfaces, create wireframes and improve user experiences."
+     data-skills="Figma, Adobe XD, Wireframing, Prototyping, UI Design">
+    <span class="job-type">Fresher</span>
+    <h3>UI/UX Designer</h3>
+    <p>Creative Pixel Studio</p>
+    <p>Location: Bengaluru</p>
+    <p>Experience: 0-1 Years</p>
+    <button  type="button" class="view-details-btn">View Details</button>
+    
+    <form method="POST" action="{% url 'apply_job' %}">
+        {% csrf_token %}
+        <input type="hidden" name="job_title" value="UI/UX Designer">
+        <input type="hidden" name="company" value="Creative Pixel Studio">
+        <input type="hidden" name="location" value="Bengaluru">
+        <button type="submit">Apply Now</button>
+    </form>
+    <!-- SAVE JOB BUTTON -->
+<form method="POST" action="{% url 'save_job' %}">
+    {% csrf_token %}
+    <input type="hidden" name="job_title" value="UI/UX Designer">
+    <input type="hidden" name="company" value="Creative Pixel Studio">
+    <input type="hidden" name="location" value="Bengaluru">
+    <button type="submit">Save Job</button>
+</form>
+</div>
+
+<!-- IT JOB 16 -->
+<div class="job-card"
+     data-description="Write, maintain and optimize SQL queries and support database operations."
+     data-skills="SQL, MySQL, PostgreSQL, Database Design, Query Optimization">
+    <span class="job-type">Fresher</span>
+    <h3>SQL Developer</h3>
+    <p>CloudTech Systems</p>
+    <p>Location: Pune</p>
+    <p>Experience: 0-1 Years</p>
+    <button  type="button" class="view-details-btn">View Details</button>
+    
+    <form method="POST" action="{% url 'apply_job' %}">
+        {% csrf_token %}
+        <input type="hidden" name="job_title" value="SQL Developer">
+        <input type="hidden" name="company" value="CloudTech Systems">
+        <input type="hidden" name="location" value="Pune">
+        <button type="submit">Apply Now</button>
+    </form>
+    <!-- SAVE JOB BUTTON -->
+<form method="POST" action="{% url 'save_job' %}">
+    {% csrf_token %}
+    <input type="hidden" name="job_title" value="SQL Developer">
+    <input type="hidden" name="company" value="CloudTech Systems">
+    <input type="hidden" name="location" value="Pune">
+    <button type="submit">Save Job</button>
+</form>
+</div>
+
+<!-- IT JOB 17 -->
+<div class="job-card"
+     data-description="Build interactive web applications using React and reusable user interface components."
+     data-skills="JavaScript, React, HTML, CSS, JSX, REST APIs">
+    <span class="job-type">Fresher</span>
+    <h3>React JS Developer</h3>
+    <p>WebCraft Technologies</p>
+    <p>Location: Chennai</p>
+    <p>Experience: 0-1 Years</p>
+    <button  type="button" class="view-details-btn">View Details</button>
+    
+    <form method="POST" action="{% url 'apply_job' %}">
+        {% csrf_token %}
+        <input type="hidden" name="job_title" value="React JS Developer">
+        <input type="hidden" name="company" value="WebCraft Technologies">
+        <input type="hidden" name="location" value="Chennai">
+        <button type="submit">Apply Now</button>
+    </form>
+    <!-- SAVE JOB BUTTON -->
+<form method="POST" action="{% url 'save_job' %}">
+    {% csrf_token %}
+    <input type="hidden" name="job_title" value="React JS Developer">
+    <input type="hidden" name="company" value="WebCraft Technologies">
+    <input type="hidden" name="location" value="Chennai">
+    <button type="submit">Save Job</button>
+</form>
+</div>
+
+<!-- IT JOB 18 -->
+<div class="job-card"
+     data-description="Provide technical assistance, troubleshoot system issues and help users resolve software and hardware problems."
+     data-skills="Troubleshooting, Networking, Windows, Linux, Communication, Technical Support">
+    <span class="job-type">Fresher</span>
+    <h3>Technical Support Engineer</h3>
+    <p>SmartServe Solutions</p>
+    <p>Location: Bhubaneswar</p>
+    <p>Experience: 0-1 Years</p>
+    <button  type="button" class="view-details-btn">View Details</button>
+    
+    <form method="POST" action="{% url 'apply_job' %}">
+        {% csrf_token %}
+        <input type="hidden" name="job_title" value="Technical Support Engineer">
+        <input type="hidden" name="company" value="SmartServe Solutions">
+        <input type="hidden" name="location" value="Bhubaneswar">
+        <button type="submit">Apply Now</button>
+    </form>
+    <!-- SAVE JOB BUTTON -->
+<form method="POST" action="{% url 'save_job' %}">
+    {% csrf_token %}
+    <input type="hidden" name="job_title" value="Technical Support Engineer">
+    <input type="hidden" name="company" value="SmartServe Solutions">
+    <input type="hidden" name="location" value="Bhubaneswar">
+    <button type="submit">Save Job</button>
+</form>
+</div>
+
+<!-- IT JOB 19 -->
+<div class="job-card"
+     data-description="Develop server-side applications, manage databases and build APIs for web applications."
+     data-skills="Python, Django, Java, SQL, REST APIs, Backend Development">
+    <span class="job-type">Fresher</span>
+    <h3>Backend Developer</h3>
+    <p>TechNova Solutions</p>
+    <p>Location: Hyderabad</p>
+    <p>Experience: 0-1 Years</p>
+    <button  type="button" class="view-details-btn">View Details</button>
+    
+    <form method="POST" action="{% url 'apply_job' %}">
+        {% csrf_token %}
+        <input type="hidden" name="job_title" value="Backend Developer">
+        <input type="hidden" name="company" value="TechNova Solutions">
+        <input type="hidden" name="location" value="Hyderabad">
+        <button type="submit">Apply Now</button>
+    </form>
+    <!-- SAVE JOB BUTTON -->
+<form method="POST" action="{% url 'save_job' %}">
+    {% csrf_token %}
+    <input type="hidden" name="job_title" value="Backend Developer">
+    <input type="hidden" name="company" value="TechNova Solutions">
+    <input type="hidden" name="location" value="Hyderabad">
+    <button type="submit">Save Job</button>
+</form>
+</div>
+
+<!-- IT JOB 20 -->
+<div class="job-card"
+     data-description="Support cloud infrastructure, monitor cloud services and help deploy applications on cloud platforms."
+     data-skills="AWS, Azure, Linux, Networking, Cloud Computing, Docker">
+    <span class="job-type">Fresher</span>
+    <h3>Cloud Engineer</h3>
+    <p>SkyCloud Technologies</p>
+    <p>Location: Bengaluru</p>
+    <p>Experience: 0-1 Years</p>
+    <button  type="button" class="view-details-btn">View Details</button>
+    
+    <form method="POST" action="{% url 'apply_job' %}">
+        {% csrf_token %}
+        <input type="hidden" name="job_title" value="Cloud Engineer">
+        <input type="hidden" name="company" value="SkyCloud Technologies">
+        <input type="hidden" name="location" value="Bengaluru">
+        <button type="submit">Apply Now</button>
+    </form>
+    <!-- SAVE JOB BUTTON -->
+<form method="POST" action="{% url 'save_job' %}">
+    {% csrf_token %}
+    <input type="hidden" name="job_title" value="Cloud Engineer">
+    <input type="hidden" name="company" value="SkyCloud Technologies">
+    <input type="hidden" name="location" value="Bengaluru">
+    <button type="submit">Save Job</button>
+</form>
+</div>
+
+<!-- IT JOB 21 -->
+<div class="job-card"
+     data-description="Analyze complex datasets, build predictive models and generate insights to support business decisions."
+     data-skills="Python, SQL, Statistics, Pandas, NumPy, Machine Learning">
+    <span class="job-type">Fresher</span>
+    <h3>Data Scientist</h3>
+    <p>Insight Analytics</p>
+    <p>Location: Pune</p>
+    <p>Experience: 0-1 Years</p>
+    <button  type="button" class="view-details-btn">View Details</button>
+    
+    <form method="POST" action="{% url 'apply_job' %}">
+        {% csrf_token %}
+        <input type="hidden" name="job_title" value="Data Scientist">
+        <input type="hidden" name="company" value="Insight Analytics">
+        <input type="hidden" name="location" value="Pune">
+        <button type="submit">Apply Now</button>
+    </form>
+    <!-- SAVE JOB BUTTON -->
+<form method="POST" action="{% url 'save_job' %}">
+    {% csrf_token %}
+    <input type="hidden" name="job_title" value="Data Scientist">
+    <input type="hidden" name="company" value="Insight Analytics">
+    <input type="hidden" name="location" value="Pune">
+    <button type="submit">Save Job</button>
+</form>
+</div>
+
+<!-- IT JOB 22 -->
+<div class="job-card"
+     data-description="Develop and maintain Android applications and create user-friendly mobile experiences."
+     data-skills="Java, Kotlin, Android Studio, XML, Firebase, Mobile Development">
+    <span class="job-type">Fresher</span>
+    <h3>Android Developer</h3>
+    <p>MobileCraft Technologies</p>
+    <p>Location: Chennai</p>
+    <p>Experience: 0-1 Years</p>
+    <button  type="button" class="view-details-btn">View Details</button>
+    
+    <form method="POST" action="{% url 'apply_job' %}">
+        {% csrf_token %}
+        <input type="hidden" name="job_title" value="Android Developer">
+        <input type="hidden" name="company" value="MobileCraft Technologies">
+        <input type="hidden" name="location" value="Chennai">
+        <button type="submit">Apply Now</button>
+    </form>
+    <!-- SAVE JOB BUTTON -->
+<form method="POST" action="{% url 'save_job' %}">
+    {% csrf_token %}
+    <input type="hidden" name="job_title" value="Android Developer">
+    <input type="hidden" name="company" value="MobileCraft Technologies">
+    <input type="hidden" name="location" value="Chennai">
+    <button type="submit">Save Job</button>
+</form>
+</div>
+
+<!-- IT JOB 23 -->
+<div class="job-card"
+     data-description="Monitor security threats, investigate vulnerabilities and help protect computer systems and networks."
+     data-skills="Cybersecurity, Networking, Linux, Security Tools, Threat Analysis">
+    <span class="job-type">Fresher</span>
+    <h3>Cyber Security Analyst</h3>
+    <p>SecureNet Technologies</p>
+    <p>Location: Bhubaneswar</p>
+    <p>Experience: 0-1 Years</p>
+    <button  type="button" class="view-details-btn">View Details</button>
+    
+    <form method="POST" action="{% url 'apply_job' %}">
+        {% csrf_token %}
+        <input type="hidden" name="job_title" value="Cyber Security Analyst">
+        <input type="hidden" name="company" value="SecureNet Technologies">
+        <input type="hidden" name="location" value="Bhubaneswar">
+        <button type="submit">Apply Now</button>
+    </form>
+    <!-- SAVE JOB BUTTON -->
+<form method="POST" action="{% url 'save_job' %}">
+    {% csrf_token %}
+    <input type="hidden" name="job_title" value="Cyber Security Analyst">
+    <input type="hidden" name="company" value="SecureNet Technologies">
+    <input type="hidden" name="location" value="Bhubaneswar">
+    <button type="submit">Save Job</button>
+</form>
+</div>
+
+<!-- IT JOB 24 -->
+<div class="job-card"
+     data-description="Build and maintain complete web applications, working on both frontend and backend development."
+     data-skills="Python, Django, HTML, CSS, JavaScript, SQL">
+    <span class="job-type">Fresher</span>
+    <h3>Full Stack Developer</h3>
+    <p>CodeSphere Technologies</p>
+    <p>Location: Hyderabad</p>
+    <p>Experience: 0-1 Years</p>
+    <button  type="button" class="view-details-btn">View Details</button>
+    
+    <form method="POST" action="{% url 'apply_job' %}">
+        {% csrf_token %}
+        <input type="hidden" name="job_title" value="Full Stack Developer">
+        <input type="hidden" name="company" value="CodeSphere Technologies">
+        <input type="hidden" name="location" value="Hyderabad">
+        <button type="submit">Apply Now</button>
+    </form>
+    <!-- SAVE JOB BUTTON -->
+<form method="POST" action="{% url 'save_job' %}">
+    {% csrf_token %}
+    <input type="hidden" name="job_title" value="Full Stack Developer">
+    <input type="hidden" name="company" value="CodeSphere Technologies">
+    <input type="hidden" name="location" value="Hyderabad">
+    <button type="submit">Save Job</button>
+</form>
+</div>
+
+<!-- IT JOB 25 -->
+<div class="job-card"
+     data-description="Develop machine learning models, analyze datasets and build AI-powered solutions."
+     data-skills="Python, Machine Learning, Pandas, NumPy, Scikit-learn">
+    <span class="job-type">Fresher</span>
+    <h3>Machine Learning Engineer</h3>
+    <p>FutureAI Solutions</p>
+    <p>Location: Bengaluru</p>
+    <p>Experience: 0-1 Years</p>
+    <button  type="button" class="view-details-btn">View Details</button>
+    
+    <form method="POST" action="{% url 'apply_job' %}">
+        {% csrf_token %}
+        <input type="hidden" name="job_title" value="Machine Learning Engineer">
+        <input type="hidden" name="company" value="FutureAI Solutions">
+        <input type="hidden" name="location" value="Bengaluru">
+        <button type="submit">Apply Now</button>
+    </form>
+    <!-- SAVE JOB BUTTON -->
+<form method="POST" action="{% url 'save_job' %}">
+    {% csrf_token %}
+    <input type="hidden" name="job_title" value="Machine Learning Engineer">
+    <input type="hidden" name="company" value="FutureAI Solutions">
+    <input type="hidden" name="location" value="Bengaluru">
+    <button type="submit">Save Job</button>
+</form>
+</div>
+
+<!-- IT JOB 26 -->
+<div class="job-card"
+     data-description="Manage cloud infrastructure, automate deployment processes and maintain reliable software delivery pipelines."
+     data-skills="Linux, Git, Docker, Jenkins, AWS, CI/CD">
+    <span class="job-type">Fresher</span>
+    <h3>DevOps Engineer</h3>
+    <p>CloudBridge Systems</p>
+    <p>Location: Pune</p>
+    <p>Experience: 0-1 Years</p>
+    <button  type="button" class="view-details-btn">View Details</button>
+    
+    <form method="POST" action="{% url 'apply_job' %}">
+        {% csrf_token %}
+        <input type="hidden" name="job_title" value="DevOps Engineer">
+        <input type="hidden" name="company" value="CloudBridge Systems">
+        <input type="hidden" name="location" value="Pune">
+        <button type="submit">Apply Now</button>
+    </form>
+    <!-- SAVE JOB BUTTON -->
+<form method="POST" action="{% url 'save_job' %}">
+    {% csrf_token %}
+    <input type="hidden" name="job_title" value="DevOps Engineer">
+    <input type="hidden" name="company" value="CloudBridge Systems">
+    <input type="hidden" name="location" value="Pune">
+    <button type="submit">Save Job</button>
+</form>
+</div>
+
+<!-- IT JOB 27 -->
+<div class="job-card"
+     data-description="Design, develop and maintain mobile applications for Android and iOS platforms."
+     data-skills="Java, Kotlin, Flutter, Dart, Android Studio, Mobile UI">
+    <span class="job-type">Fresher</span>
+    <h3>Mobile App Developer</h3>
+    <p>AppWorks Technologies</p>
+    <p>Location: Chennai</p>
+    <p>Experience: 0-1 Years</p>
+    <button  type="button" class="view-details-btn">View Details</button>
+    
+    <form method="POST" action="{% url 'apply_job' %}">
+        {% csrf_token %}
+        <input type="hidden" name="job_title" value="Mobile App Developer">
+        <input type="hidden" name="company" value="AppWorks Technologies">
+        <input type="hidden" name="location" value="Chennai">
+        <button type="submit">Apply Now</button>
+    </form>
+    <!-- SAVE JOB BUTTON -->
+<form method="POST" action="{% url 'save_job' %}">
+    {% csrf_token %}
+    <input type="hidden" name="job_title" value="Mobile App Developer">
+    <input type="hidden" name="company" value="AppWorks Technologies">
+    <input type="hidden" name="location" value="Chennai">
+    <button type="submit">Save Job</button>
+</form>
+</div>
+
+<!-- IT JOB 28 -->
+<div class="job-card"
+     data-description="Maintain computer networks, troubleshoot connectivity issues and ensure reliable network performance."
+     data-skills="Networking, TCP/IP, DNS, Routing, Switching, CCNA">
+    <span class="job-type">Fresher</span>
+    <h3>Network Engineer</h3>
+    <p>NetSecure Solutions</p>
+    <p>Location: Bhubaneswar</p>
+    <p>Experience: 0-1 Years</p>
+    <button  type="button" class="view-details-btn">View Details</button>
+    
+    <form method="POST" action="{% url 'apply_job' %}">
+        {% csrf_token %}
+        <input type="hidden" name="job_title" value="Network Engineer">
+        <input type="hidden" name="company" value="NetSecure Solutions">
+        <input type="hidden" name="location" value="Bhubaneswar">
+        <button type="submit">Apply Now</button>
+    </form>
+    <!-- SAVE JOB BUTTON -->
+<form method="POST" action="{% url 'save_job' %}">
+    {% csrf_token %}
+    <input type="hidden" name="job_title" value="Network Engineer">
+    <input type="hidden" name="company" value="NetSecure Solutions">
+    <input type="hidden" name="location" value="Bhubaneswar">
+    <button type="submit">Save Job</button>
+</form>
+</div>
+
+<!-- IT JOB 29 -->
+<div class="job-card"
+     data-description="Manage databases, monitor database performance, maintain backups and ensure data security."
+     data-skills="SQL, MySQL, PostgreSQL, Database Management, Backup, Database Security">
+    <span class="job-type">Fresher</span>
+    <h3>Database Administrator</h3>
+    <p>DataCore Technologies</p>
+    <p>Location: Hyderabad</p>
+    <p>Experience: 0-1 Years</p>
+    <button  type="button" class="view-details-btn">View Details</button>
+    
+    <form method="POST" action="{% url 'apply_job' %}">
+        {% csrf_token %}
+        <input type="hidden" name="job_title" value="Database Administrator">
+        <input type="hidden" name="company" value="DataCore Technologies">
+        <input type="hidden" name="location" value="Hyderabad">
+        <button type="submit">Apply Now</button>
+    </form>
+    <!-- SAVE JOB BUTTON -->
+<form method="POST" action="{% url 'save_job' %}">
+    {% csrf_token %}
+    <input type="hidden" name="job_title" value="Database Administrator">
+    <input type="hidden" name="company" value="DataCore Technologies">
+    <input type="hidden" name="location" value="Hyderabad">
+    <button type="submit">Save Job</button>
+</form>
+</div>
+
+<!-- IT JOB 30 -->
+<div class="job-card"
+     data-description="Develop automated test scripts using Python, identify software defects and improve application quality."
+     data-skills="Python, Selenium, Pytest, Automation Testing, SQL, Manual Testing">
+    <span class="job-type">Fresher</span>
+    <h3>Python Automation Tester</h3>
+    <p>TestPro Technologies</p>
+    <p>Location: Mumbai</p>
+    <p>Experience: 0-1 Years</p>
+    <button  type="button" class="view-details-btn">View Details</button>
+    
+    <form method="POST" action="{% url 'apply_job' %}">
+        {% csrf_token %}
+        <input type="hidden" name="job_title" value="Python Automation Tester">
+        <input type="hidden" name="company" value="TestPro Technologies">
+        <input type="hidden" name="location" value="Mumbai">
+        <button type="submit">Apply Now</button>
+    </form>
+    <!-- SAVE JOB BUTTON -->
+<form method="POST" action="{% url 'save_job' %}">
+    {% csrf_token %}
+    <input type="hidden" name="job_title" value="Python Automation Tester">
+    <input type="hidden" name="company" value="TestPro Technologies">
+    <input type="hidden" name="location" value="Mumbai">
+    <button type="submit">Save Job</button>
+</form>
+</div>
+
+<!-- NON-IT JOB 1 -->
+<div class="job-card"
+      data-description="Manage recruitment activities, screen resumes, Coordinate interviews and support employee onboarding."
+      data-skills="Communication, MS Excel, Recruitment, HR Management">
+    <span class="job-type">Fresher</span>
+    <h3>HR Executive</h3>
+    <p>PeopleFirst Services</p>
+    <p>Location: Hyderabad</p>
+    <p>Experience: 0-1 Years</p>
+    <button  type="button" class="view-details-btn">View Details</button>
+    
+    <form method="POST" action="{% url 'apply_job' %}">
+        {% csrf_token %}
+        <input type="hidden" name="job_title" value="HR Executive">
+        <input type="hidden" name="company" value="PeopleFirst Services">
+        <input type="hidden" name="location" value="Hyderabad">
+        <button type="submit">Apply Now</button>
+    </form>
+    <!-- SAVE JOB BUTTON -->
+<form method="POST" action="{% url 'save_job' %}">
+    {% csrf_token %}
+    <input type="hidden" name="job_title" value="HR Executive">
+    <input type="hidden" name="company" value="PeopleFirst Services">
+    <input type="hidden" name="location" value="Hyderabad">
+    <button type="submit">Save Job</button>
+</form>
+</div>
+
+<!-- NON-IT JOB 2 -->
+<div class="job-card"
+     data-description="Maintain financial records, prepare reports and assist with daily accounting activities."
+     data-skills="Accounting, Tally, MS Excel, GST, Financial Reporting">
+    <span class="job-type">Fresher</span>
+    <h3>Accountant</h3>
+    <p>FinEdge Associates</p>
+    <p>Location: Bengaluru</p>
+    <p>Experience: 0-1 Years</p>
+    <button  type="button" class="view-details-btn">View Details</button>
+    
+    <form method="POST" action="{% url 'apply_job' %}">
+        {% csrf_token %}
+        <input type="hidden" name="job_title" value="Accountant">
+        <input type="hidden" name="company" value="FinEdge Associates">
+        <input type="hidden" name="location" value="Bengaluru">
+        <button type="submit">Apply Now</button>
+    </form>
+    <!-- SAVE JOB BUTTON -->
+<form method="POST" action="{% url 'save_job' %}">
+    {% csrf_token %}
+    <input type="hidden" name="job_title" value="Accountant">
+    <input type="hidden" name="company" value="FinEdge Associates">
+    <input type="hidden" name="location" value="Bengaluru">
+    <button type="submit">Save Job</button>
+</form>
+</div>
+
+<!-- NON-IT JOB 3 -->
+<div class="job-card"
+     data-description="Plan and manage digital marketing campaigns, improve online visibility and analyze campaign performance."
+     data-skills="SEO, Social Media Marketing, Google Analytics, Content Marketing">
+    <span class="job-type">Fresher</span>
+    <h3>Digital Marketing Executive</h3>
+    <p>MarketPro Solutions</p>
+    <p>Location: Pune</p>
+    <p>Experience: 0-1 Years</p>
+    <button  type="button" class="view-details-btn">View Details</button>
+    
+    <form method="POST" action="{% url 'apply_job' %}">
+        {% csrf_token %}
+        <input type="hidden" name="job_title" value="Digital Marketing Executive">
+        <input type="hidden" name="company" value="MarketPro Solutions">
+        <input type="hidden" name="location" value="Pune">
+        <button type="submit">Apply Now</button>
+    </form>
+    <!-- SAVE JOB BUTTON -->
+<form method="POST" action="{% url 'save_job' %}">
+    {% csrf_token %}
+    <input type="hidden" name="job_title" value="Digital Marketing Executive">
+    <input type="hidden" name="company" value="MarketPro Solutions">
+    <input type="hidden" name="location" value="Pune">
+    <button type="submit">Save Job</button>
+</form>
+</div>
+
+<!-- NON-IT JOB 4 -->
+<div class="job-card"
+     data-description="Handle customer queries, resolve complaints and provide helpful customer service."
+     data-skills="Communication, Customer Service, Problem Solving, MS Office">
+    <span class="job-type">Fresher</span>
+    <h3>Customer Support Executive</h3>
+    <p>CareConnect Services</p>
+    <p>Location: Chennai</p>
+    <p>Experience: 0-1 Years</p>
+    <button  type="button" class="view-details-btn">View Details</button>
+    
+    <form method="POST" action="{% url 'apply_job' %}">
+        {% csrf_token %}
+        <input type="hidden" name="job_title" value="Customer Support Executive">
+        <input type="hidden" name="company" value="CareConnect Services">
+        <input type="hidden" name="location" value="Chennai">
+        <button type="submit">Apply Now</button>
+    </form>
+    <!-- SAVE JOB BUTTON -->
+<form method="POST" action="{% url 'save_job' %}">
+    {% csrf_token %}
+    <input type="hidden" name="job_title" value="Customer Support Executive">
+    <input type="hidden" name="company" value="CareConnect Services">
+    <input type="hidden" name="location" value="Chennai">
+    <button type="submit">Save Job</button>
+</form>
+</div>
+
+<!-- NON-IT JOB 5 -->
+<div class="job-card"
+     data-description="Promote products, communicate with potential customers and achieve sales targets."
+     data-skills="Sales, Communication, Negotiation, Customer Relationship Management">
+    <span class="job-type">Fresher</span>
+    <h3>Sales Executive</h3>
+    <p>GrowthPoint Enterprises</p>
+    <p>Location: Bhubaneswar</p>
+    <p>Experience: 0-1 Years</p>
+    <button  type="button" class="view-details-btn">View Details</button>
+    
+    <form method="POST" action="{% url 'apply_job' %}">
+        {% csrf_token %}
+        <input type="hidden" name="job_title" value="Sales Executive">
+        <input type="hidden" name="company" value="GrowthPoint Enterprises">
+        <input type="hidden" name="location" value="Bhubaneswar">
+        <button type="submit">Apply Now</button>
+    </form>
+    <!-- SAVE JOB BUTTON -->
+<form method="POST" action="{% url 'save_job' %}">
+    {% csrf_token %}
+    <input type="hidden" name="job_title" value="Sales Executive">
+    <input type="hidden" name="company" value="GrowthPoint Enterprises">
+    <input type="hidden" name="location" value="Bhubaneswar">
+    <button type="submit">Save Job</button>
+</form>
+</div>
+
+<!-- NON-IT JOB 6 -->
+<div class="job-card"
+     data-description="Source candidates, screen resumes, coordinate interviews and support recruitment activities."
+     data-skills="Recruitment, Communication, Resume Screening, Interview Coordination">
+    <span class="job-type">Fresher</span>
+    <h3>Recruitment Executive</h3>
+    <p>TalentBridge Services</p>
+    <p>Location: Mumbai</p>
+    <p>Experience: 0-1 Years</p>
+    <button  type="button" class="view-details-btn">View Details</button>
+    
+    <form method="POST" action="{% url 'apply_job' %}">
+        {% csrf_token %}
+        <input type="hidden" name="job_title" value="Recruitment Executive">
+        <input type="hidden" name="company" value="TalentBridge Services">
+        <input type="hidden" name="location" value="Mumbai">
+        <button type="submit">Apply Now</button>
+    </form>
+    <!-- SAVE JOB BUTTON -->
+<form method="POST" action="{% url 'save_job' %}">
+    {% csrf_token %}
+    <input type="hidden" name="job_title" value="Recruitment Executive">
+    <input type="hidden" name="company" value="TalentBridge Services">
+    <input type="hidden" name="location" value="Mumbai">
+    <button type="submit">Save Job</button>
+</form>
+</div>
+
+<!-- NON-IT JOB 7 -->
+<div class="job-card"
+     data-description="Assist customers with banking services, account operations and financial transactions."
+     data-skills="Banking Operations, MS Excel, Customer Service, Financial Knowledge">
+    <span class="job-type">Fresher</span>
+    <h3>Banking Associate</h3>
+    <p>Prime Finance Group</p>
+    <p>Location: Hyderabad</p>
+    <p>Experience: 0-1 Years</p>
+    <button  type="button" class="view-details-btn">View Details</button>
+    
+    <form method="POST" action="{% url 'apply_job' %}">
+        {% csrf_token %}
+        <input type="hidden" name="job_title" value="Banking Associate">
+        <input type="hidden" name="company" value="Prime Finance Group">
+        <input type="hidden" name="location" value="Hyderabad">
+        <button type="submit">Apply Now</button>
+    </form>
+    <!-- SAVE JOB BUTTON -->
+<form method="POST" action="{% url 'save_job' %}">
+    {% csrf_token %}
+    <input type="hidden" name="job_title" value="Banking Associate">
+    <input type="hidden" name="company" value="Prime Finance Group">
+    <input type="hidden" name="location" value="Hyderabad">
+    <button type="submit">Save Job</button>
+</form>
+</div>
+
+<!-- NON-IT JOB 8 -->
+<div class="job-card"
+     data-description="Coordinate daily business operations, maintain records and support efficient workflows."
+     data-skills="Operations Management, MS Excel, Communication, Coordination">
+    <span class="job-type">Fresher</span>
+    <h3>Operations Executive</h3>
+    <p>Swift Operations</p>
+    <p>Location: Bengaluru</p>
+    <p>Experience: 0-1 Years</p>
+    <button  type="button" class="view-details-btn">View Details</button>
+    
+    <form method="POST" action="{% url 'apply_job' %}">
+        {% csrf_token %}
+        <input type="hidden" name="job_title" value="Operations Executive">
+        <input type="hidden" name="company" value="Swift Operations">
+        <input type="hidden" name="location" value="Bengaluru">
+        <button type="submit">Apply Now</button>
+    </form>
+    <!-- SAVE JOB BUTTON -->
+<form method="POST" action="{% url 'save_job' %}">
+    {% csrf_token %}
+    <input type="hidden" name="job_title" value="Operations Executive">
+    <input type="hidden" name="company" value="Swift Operations">
+    <input type="hidden" name="location" value="Bengaluru">
+    <button type="submit">Save Job</button>
+</form>
+</div>
+
+<!-- NON-IT JOB 9 -->
+<div class="job-card"
+     data-description="Create engaging articles, website content and promotional materials for digital platforms."
+     data-skills="Content Writing, English Grammar, SEO, Research, Editing">
+    <span class="job-type">Fresher</span>
+    <h3>Content Writer</h3>
+    <p>WriteWell Media</p>
+    <p>Location: Pune</p>
+    <p>Experience: 0-1 Years</p>
+    <button  type="button" class="view-details-btn">View Details</button>
+    
+    <form method="POST" action="{% url 'apply_job' %}">
+        {% csrf_token %}
+        <input type="hidden" name="job_title" value="Content Writer">
+        <input type="hidden" name="company" value="WriteWell Media">
+        <input type="hidden" name="location" value="Pune">
+        <button type="submit">Apply Now</button>
+    </form>
+    <!-- SAVE JOB BUTTON -->
+<form method="POST" action="{% url 'save_job' %}">
+    {% csrf_token %}
+    <input type="hidden" name="job_title" value="Content Writer">
+    <input type="hidden" name="company" value="WriteWell Media">
+    <input type="hidden" name="location" value="Pune">
+    <button type="submit">Save Job</button>
+</form>
+</div>
+
+<!-- NON-IT JOB 10 -->
+<div class="job-card"
+     data-description="Identify business opportunities, connect with potential clients and support company growth."
+     data-skills="Communication, Sales, Negotiation, Lead Generation, Market Research">
+    <span class="job-type">Fresher</span>
+    <h3>Business Development Executive</h3>
+    <p>ExpandReach Enterprises</p>
+    <p>Location: Chennai</p>
+    <p>Experience: 0-1 Years</p>
+    <button  type="button" class="view-details-btn">View Details</button>
+    
+    <form method="POST" action="{% url 'apply_job' %}">
+        {% csrf_token %}
+        <input type="hidden" name="job_title" value="Business Development Executive">
+        <input type="hidden" name="company" value="ExpandReach Enterprises">
+        <input type="hidden" name="location" value="Chennai">
+        <button type="submit">Apply Now</button>
+    </form>
+    <!-- SAVE JOB BUTTON -->
+<form method="POST" action="{% url 'save_job' %}">
+    {% csrf_token %}
+    <input type="hidden" name="job_title" value="Business Development Executive">
+    <input type="hidden" name="company" value="ExpandReach Enterprises">
+    <input type="hidden" name="location" value="Chennai">
+    <button type="submit">Save Job</button>
+</form>
+</div>
+
+<!-- NON-IT JOB 11 -->
+<div class="job-card"
+     data-description="Coordinate shipments, track deliveries and support transportation and logistics operations."
+     data-skills="Logistics, Supply Chain, MS Excel, Coordination, Inventory Management">
+    <span class="job-type">Fresher</span>
+    <h3>Logistics Executive</h3>
+    <p>LogiTrack Services</p>
+    <p>Location: Hyderabad</p>
+    <p>Experience: 0-1 Years</p>
+    <button  type="button" class="view-details-btn">View Details</button>
+    
+    <form method="POST" action="{% url 'apply_job' %}">
+        {% csrf_token %}
+        <input type="hidden" name="job_title" value="Logistics Executive">
+        <input type="hidden" name="company" value="LogiTrack Services">
+        <input type="hidden" name="location" value="Hyderabad">
+        <button type="submit">Apply Now</button>
+    </form>
+    <!-- SAVE JOB BUTTON -->
+<form method="POST" action="{% url 'save_job' %}">
+    {% csrf_token %}
+    <input type="hidden" name="job_title" value="Logistics Executive">
+    <input type="hidden" name="company" value="LogiTrack Services">
+    <input type="hidden" name="location" value="Hyderabad">
+    <button type="submit">Save Job</button>
+</form>
+</div>
+
+<!-- NON-IT JOB 12 -->
+<div class="job-card"
+     data-description="Support online marketing campaigns, manage social media content and monitor campaign performance."
+     data-skills="Digital Marketing, SEO, Social Media, Google Analytics, Content Creation">
+    <span class="job-type">Fresher</span>
+    <h3>Digital Marketing Associate</h3>
+    <p>BrandBoost Media</p>
+    <p>Location: Bengaluru</p>
+    <p>Experience: 0-1 Years</p>
+    <button  type="button" class="view-details-btn">View Details</button>
+    
+    <form method="POST" action="{% url 'apply_job' %}">
+        {% csrf_token %}
+        <input type="hidden" name="job_title" value="Digital Marketing Associate">
+        <input type="hidden" name="company" value="BrandBoost Media">
+        <input type="hidden" name="location" value="Bengaluru">
+        <button type="submit">Apply Now</button>
+    </form>
+    <!-- SAVE JOB BUTTON -->
+<form method="POST" action="{% url 'save_job' %}">
+    {% csrf_token %}
+    <input type="hidden" name="job_title" value="Digital Marketing Associate">
+    <input type="hidden" name="company" value="BrandBoost Media">
+    <input type="hidden" name="location" value="Bengaluru">
+    <button type="submit">Save Job</button>
+</form>
+</div>
+
+<!-- NON-IT JOB 13 -->
+<div class="job-card"
+     data-description="Assist with bookkeeping, maintain financial records and prepare basic accounting reports."
+     data-skills="Accounting, Tally, MS Excel, Bookkeeping, Financial Records">
+    <span class="job-type">Fresher</span>
+    <h3>Junior Accountant</h3>
+    <p>LedgerPoint Associates</p>
+    <p>Location: Pune</p>
+    <p>Experience: 0-1 Years</p>
+    <button  type="button" class="view-details-btn">View Details</button>
+     
+    <form method="POST" action="{% url 'apply_job' %}">
+        {% csrf_token %}
+        <input type="hidden" name="job_title" value="Junior Accountant">
+        <input type="hidden" name="company" value="LedgerPoint Associates">
+        <input type="hidden" name="location" value="Pune">
+        <button type="submit">Apply Now</button>
+    </form>
+    <!-- SAVE JOB BUTTON -->
+<form method="POST" action="{% url 'save_job' %}">
+    {% csrf_token %}
+    <input type="hidden" name="job_title" value="Junior Accountant">
+    <input type="hidden" name="company" value="LedgerPoint Associates">
+    <input type="hidden" name="location" value="Pune">
+    <button type="submit">Save Job</button>
+</form>
+</div>
+
+<!-- NON-IT JOB 14 -->
+<div class="job-card"
+     data-description="Build customer relationships, handle enquiries and support customer satisfaction."
+     data-skills="Communication, Customer Relationship Management, Problem Solving, MS Office">
+    <span class="job-type">Fresher</span>
+    <h3>Customer Relationship Executive</h3>
+    <p>ConnectPlus Services</p>
+    <p>Location: Chennai</p>
+    <p>Experience: 0-1 Years</p>
+    <button  type="button" class="view-details-btn">View Details</button>
+    
+    <form method="POST" action="{% url 'apply_job' %}">
+        {% csrf_token %}
+        <input type="hidden" name="job_title" value="Customer Relationship Executive">
+        <input type="hidden" name="company" value="ConnectPlus Services">
+        <input type="hidden" name="location" value="Chennai">
+        <button type="submit">Apply Now</button>
+    </form>
+    <!-- SAVE JOB BUTTON -->
+<form method="POST" action="{% url 'save_job' %}">
+    {% csrf_token %}
+    <input type="hidden" name="job_title" value="Python Developer">
+    <input type="hidden" name="company" value="Odisha Technologies">
+    <input type="hidden" name="location" value="Bhubaneswar">
+    <button type="submit">Save Job</button>
+</form>
+</div>
+
+<!-- NON-IT JOB 15 -->
+<div class="job-card"
+     data-description="Manage office activities, maintain documentation and coordinate administrative tasks."
+     data-skills="MS Office, Administration, Documentation, Communication, Coordination">
+    <span class="job-type">Fresher</span>
+    <h3>Office Administrator</h3>
+    <p>AdminCore Solutions</p>
+    <p>Location: Bhubaneswar</p>
+    <p>Experience: 0-1 Years</p>
+    <button  type="button" class="view-details-btn">View Details</button>
+    
+    <form method="POST" action="{% url 'apply_job' %}">
+        {% csrf_token %}
+        <input type="hidden" name="job_title" value="Office Administrator">
+        <input type="hidden" name="company" value="AdminCore Solutions">
+        <input type="hidden" name="location" value="Bhubaneswar">
+        <button type="submit">Apply Now</button>
+    </form>
+    <!-- SAVE JOB BUTTON -->
+<form method="POST" action="{% url 'save_job' %}">
+    {% csrf_token %}
+    <input type="hidden" name="job_title" value="office Administrator">
+    <input type="hidden" name="company" value="AdminCore Solutions">
+    <input type="hidden" name="location" value="Bhubaneswar">
+    <button type="submit">Save Job</button>
+</form>
+</div>
+
+<!-- NON-IT JOB 16 -->
+<div class="job-card"
+     data-description="Assist customers with insurance enquiries, policy documentation and insurance service activities."
+     data-skills="Insurance Knowledge, Communication, Documentation, Customer Service">
+    <span class="job-type">Fresher</span>
+    <h3>Insurance Associate</h3>
+    <p>SecureLife Services</p>
+    <p>Location: Hyderabad</p>
+    <p>Experience: 0-1 Years</p>
+    <button  type="button" class="view-details-btn">View Details</button>
+    
+    <form method="POST" action="{% url 'apply_job' %}">
+        {% csrf_token %}
+        <input type="hidden" name="job_title" value="Insurance Associate">
+        <input type="hidden" name="company" value="SecureLife Services">
+        <input type="hidden" name="location" value="Hyderabad">
+        <button type="submit">Apply Now</button>
+    </form>
+    <!-- SAVE JOB BUTTON -->
+<form method="POST" action="{% url 'save_job' %}">
+    {% csrf_token %}
+    <input type="hidden" name="job_title" value="Insurance Associate">
+    <input type="hidden" name="company" value="SecureLife Services">
+    <input type="hidden" name="location" value="Hyderabad">
+    <button type="submit">Save Job</button>
+</form>
+</div>
+
+<!-- NON-IT JOB 17 -->
+<div class="job-card"
+     data-description="Coordinate purchasing activities, communicate with suppliers and maintain purchase records."
+     data-skills="Procurement, Vendor Management, MS Excel, Negotiation, Inventory Management">
+    <span class="job-type">Fresher</span>
+    <h3>Purchase Executive</h3>
+    <p>SupplyChain Enterprises</p>
+    <p>Location: Bengaluru</p>
+    <p>Experience: 0-1 Years</p>
+    <button  type="button" class="view-details-btn">View Details</button>
+    
+    <form method="POST" action="{% url 'apply_job' %}">
+        {% csrf_token %}
+        <input type="hidden" name="job_title" value="Purchase Executive">
+        <input type="hidden" name="company" value="SupplyChain Enterprises">
+        <input type="hidden" name="location" value="Bengaluru">
+        <button type="submit">Apply Now</button>
+    </form>
+    <!-- SAVE JOB BUTTON -->
+<form method="POST" action="{% url 'save_job' %}">
+    {% csrf_token %}
+    <input type="hidden" name="job_title" value="Purchase Executive">
+    <input type="hidden" name="company" value="SupplyChain Enterprises">
+    <input type="hidden" name="location" value="Bengaluru">
+    <button type="submit">Save Job</button>
+</form>
+</div>
+
+<!-- NON-IT JOB 18 -->
+<div class="job-card"
+     data-description="Assist customers with travel planning, booking arrangements and travel-related enquiries."
+     data-skills="Travel Planning, Communication, Customer Service, Booking Management">
+    <span class="job-type">Fresher</span>
+    <h3>Travel Consultant</h3>
+    <p>WanderWay Travels</p>
+    <p>Location: Pune</p>
+    <p>Experience: 0-1 Years</p>
+    <button  type="button" class="view-details-btn">View Details</button>
+    
+    <form method="POST" action="{% url 'apply_job' %}">
+        {% csrf_token %}
+        <input type="hidden" name="job_title" value="Travel Consultant">
+        <input type="hidden" name="company" value="WanderWay Travels">
+        <input type="hidden" name="location" value="Pune">
+        <button type="submit">Apply Now</button>
+    </form>
+    <!-- SAVE JOB BUTTON -->
+<form method="POST" action="{% url 'save_job' %}">
+    {% csrf_token %}
+    <input type="hidden" name="job_title" value="Travel Consultant">
+    <input type="hidden" name="company" value="WanderWay Travels">
+    <input type="hidden" name="location" value="Pune">
+    <button type="submit">Save Job</button>
+</form>
+</div>
+
+<!-- NON-IT JOB 19 -->
+<div class="job-card"
+     data-description="Assist shoppers, explain product features and support daily retail sales operations."
+     data-skills="Retail Sales, Communication, Customer Service, Product Knowledge">
+    <span class="job-type">Fresher</span>
+    <h3>Retail Sales Associate</h3>
+    <p>RetailHub Solutions</p>
+    <p>Location: Chennai</p>
+    <p>Experience: 0-1 Years</p>
+    <button  type="button" class="view-details-btn">View Details</button>
+    
+    <form method="POST" action="{% url 'apply_job' %}">
+        {% csrf_token %}
+        <input type="hidden" name="job_title" value="Retail Sales Associate">
+        <input type="hidden" name="company" value="RetailHub Solutions">
+        <input type="hidden" name="location" value="Chennai">
+        <button type="submit">Apply Now</button>
+    </form>
+    <!-- SAVE JOB BUTTON -->
+<form method="POST" action="{% url 'save_job' %}">
+    {% csrf_token %}
+    <input type="hidden" name="job_title" value="Retail Sales Associate">
+    <input type="hidden" name="company" value="RetailHub Solutions">
+    <input type="hidden" name="location" value="Chennai">
+    <button type="submit">Save Job</button>
+</form>
+</div>
+
+<!-- NON-IT JOB 20 -->
+<div class="job-card"
+     data-description="Provide administrative support, organize documents and coordinate daily office activities."
+     data-skills="MS Office, Data Entry, Documentation, Communication, Time Management">
+    <span class="job-type">Fresher</span>
+    <h3>Administrative Assistant</h3>
+    <p>OfficePlus Services</p>
+    <p>Location: Bhubaneswar</p>
+    <p>Experience: 0-1 Years</p>
+    <button  type="button" class="view-details-btn">View Details</button>
+    
+    <form method="POST" action="{% url 'apply_job' %}">
+        {% csrf_token %}
+        <input type="hidden" name="job_title" value="Administrative Assistant">
+        <input type="hidden" name="company" value="OfficePlus Services">
+        <input type="hidden" name="location" value="Bhubaneswar">
+        <button type="submit">Apply Now</button>
+    </form>
+    <!-- SAVE JOB BUTTON -->
+<form method="POST" action="{% url 'save_job' %}">
+    {% csrf_token %}
+    <input type="hidden" name="job_title" value="Administrative Assistant">
+    <input type="hidden" name="company" value="OfficePlus Services">
+    <input type="hidden" name="location" value="Bhubaneswar">
+    <button type="submit">Save Job</button>
+</form>
+</div>
+
+</div>
+
+
+
+</section>
+
+<!-- END JOB CATEGORIES SECTION -->
+
+
+<!-- Footer Section -->
+
+
+<!-- About Section -->
+<section class="about-section" id="about">
+    <h2>About FreshStart</h2>
+    <p>
+        FreshStart is a job portal designed especially for freshers.
+        We help candidates discover job opportunities, build their careers,
+        and take their first step toward a successful future.
+    </p>
+</section>
+<footer class="footer" id="contact">
+
+    <div class="footer-container">
+
+        <div class="footer-box">
+            <h2>FreshStart</h2>
+            <p>
+                Your first step toward your dream career.
+                Find the right opportunities and build your future with us.
+            </p>
+        </div>
+
+        <div class="footer-box">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="#jobs">Find Jobs</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li> <a href="{% url 'saved_jobs' %}">My Saved Jobs</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-box">
+            <h3>Job Categories</h3>
+            <ul>
+                <li><a href="#">IT Jobs</a></li>
+                <li><a href="#">Software Development</a></li>
+                <li><a href="#">Testing Jobs</a></li>
+                <li><a href="#">Non-IT Jobs</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-box">
+            <h3>Contact Us</h3>
+            <p>Email: <a href="mailto:support@freshstart.com">support@freshstart.com</a></p>
+            <p>Website: FreshStart Job Portal</p>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 FreshStart. All Rights Reserved.</p>
+    </div>
+
+</footer>
+
+<!-- JOB DETAILS POPUP -->
+<div id="jobDetailsModal" class="job-modal">
+
+    <div class="job-modal-content">
+
+        <button type="button" id="closeJobModal" class="close-modal">
+            &times;
+        </button>
+
+        <h2 id="modalJobTitle">Job Title</h2>
+
+        <p><strong>Company:</strong> <span id="modalCompany"></span></p>
+
+        <p><strong>Location:</strong> <span id="modalLocation"></span></p>
+
+        <p><strong>Experience:</strong> <span id="modalExperience"></span></p>
+
+        <p><strong>Job Type:</strong> <span id="modalJobType"></span></p>
+
+        <div class="modal-extra-details">
+
+    <h3>Job Description</h3>
+    <p id="modalJobDescription"></p>
+
+    <h3>Required Skills</h3>
+    <p id="modalJobSkills"></p>
+
+</div>
+
+        <form id="modalApplyForm" method="POST" action="{% url 'apply_job' %}">
+    {% csrf_token %}
+
+    <input type="hidden" id="modalApplyTitle" name="job_title">
+    <input type="hidden" id="modalApplyCompany" name="company">
+    <input type="hidden" id="modalApplyLocation" name="location">
+
+    <button type="submit" class="apply-btn">Apply Now</button>
+</form>
+
+    </div>
+
+</div>
+
+<script src="{% static 'js/script.js' %}"></script>
+
+
+
+</body>
+</html>
